@@ -76,6 +76,7 @@ Each core component runs as an independent container:
 The platform is designed to run locally and later deploy to cloud
 providers without changing application logic.
 
+```bash
 Example cloud mappings:
 
   Platform Component     Azure Equivalent       AWS Equivalent
@@ -88,7 +89,7 @@ Example cloud mappings:
   Application Database   Azure PostgreSQL       Amazon RDS
   Messaging              Azure Service Bus      Amazon SQS
   Storage                Azure Blob Storage     Amazon S3
-
+```
 ![Vendor Neutral Cloud Archecture](../images/phase1/vendor-neutral-cloud-mapping.png)
 
 ------------------------------------------------------------------------
