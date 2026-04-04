@@ -10,6 +10,7 @@ Responsibilities:
 
 from functools import lru_cache
 from pydantic_settings import BaseSettings, SettingsConfigDict
+import os
 
 
 class Settings(BaseSettings):
@@ -36,7 +37,7 @@ class Settings(BaseSettings):
     # OpenAI
     # ----------------------------------
 
-    OPENAI_API_KEY: str = ""
+    OPENAI_API_KEY: str = os.getenv("OPENAI_API_KEY")
     OPENAI_MODEL: str = "gpt-4o-mini"
 
     MODEL_GATEWAY_URL: str = "http://model-gateway:8000"
@@ -47,17 +48,20 @@ class Settings(BaseSettings):
 
     POSTGRES_HOST: str = "postgres"
     POSTGRES_PORT: int = 5432
-    POSTGRES_DB: str = "genai_platform"
+    POSTGRES_DB: str = "genai-platform"
     POSTGRES_USER: str = "genai"
-    POSTGRES_PASSWORD: str = "genai_password"
+    POSTGRES_PASSWORD: str = "genai"
 
     # ----------------------------------
     # Neo4j
     # ----------------------------------
 
-    NEO4J_URI: str = "bolt://neo4j:7687"
+    NEO4J_URI: str = "neo4j://127.0.0.1:7687"
     NEO4J_USER: str = "neo4j"
-    NEO4J_PASSWORD: str = "password"
+    NEO4J_PASSWORD: str = "atos$123"
+    NEO4J_DATABASE: str = "genai_platform"
+
+
 
     # ----------------------------------
     # RabbitMQ
